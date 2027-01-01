@@ -1,5 +1,7 @@
 # slack-skill-vs-agent
 
+[![One-page overview](docs/one-pager.png)](docs/one-pager.png)
+
 A Slack Bolt bot for a fictional sales team that keeps lookup work on a skill path and escalates to an agent only when the request needs several steps.
 
 ![CI](https://github.com/saradhi0003/slack-skill-vs-agent/actions/workflows/ci.yml/badge.svg)
