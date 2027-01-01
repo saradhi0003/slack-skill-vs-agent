@@ -1,15 +1,17 @@
 import { NextResponse } from "next/server";
-import { allowRequest, handleChatBody } from "../../../src/demo/handler";
+import { allowDemoRequest, bodyTooLarge, handleChatBody } from "../../../src/demo/handler";
 
 export async function POST(request: Request) {
-  const forwarded = request.headers.get("x-forwarded-for");
-  const ip = forwarded?.split(",")[0]?.trim() || "local";
-  if (!allowRequest(ip)) {
+  if (!allowDemoRequest()) {
     return NextResponse.json({ error: "Too many requests. Wait a minute and try again." }, { status: 429 });
   }
 
   try {
-    const body = await request.json();
+    const raw = await request.text();
+    if (bodyTooLarge(raw)) {
+      return NextResponse.json({ error: "Message is too long." }, { status: 413 });
+    }
+    const body = raw ? JSON.parse(raw) : {};
     const result = await handleChatBody(body);
     return NextResponse.json(result.payload, { status: result.status });
   } catch {

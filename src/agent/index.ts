@@ -8,9 +8,10 @@ export async function runAgent(
   crm: CrmStore,
   text: string,
   decision: RouteDecision,
+  options?: { stubOnly?: boolean },
 ): Promise<AgentRun & { mode: "stub" | "live" }> {
   const config = loadConfig();
-  if (config.stubMode || !config.anthropicApiKey) {
+  if (options?.stubOnly || config.stubMode || !config.anthropicApiKey) {
     return { ...runStubAgent(crm, text, decision), mode: "stub" };
   }
 

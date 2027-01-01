@@ -8,10 +8,13 @@ import type { HandleResult } from "../types";
 import { classifyRequest } from "./classify";
 import { liveAgentCost, skillCost, stubAgentCost } from "./costs";
 
-export async function handleMessage(raw: string, crm: CrmStore = getCrm(loadConfig().crmDbPath)): Promise<HandleResult> {
+export async function handleMessage(
+  raw: string,
+  crm: CrmStore = getCrm(loadConfig().crmDbPath),
+  options?: { stubOnly?: boolean },
+): Promise<HandleResult> {
   const text = normalizeMessage(raw);
   const decision = classifyRequest(crm, text);
-  const config = loadConfig();
 
   if (decision.path === "skill") {
     const reply = runSkill(crm, decision.skill ?? "help", text);
@@ -20,7 +23,7 @@ export async function handleMessage(raw: string, crm: CrmStore = getCrm(loadConf
     return { reply, decision, cost, toolCalls: [], mode: "stub", logLine };
   }
 
-  const agent = await runAgent(crm, text, decision);
+  const agent = await runAgent(crm, text, decision, options);
   const cost = agent.mode === "live"
     ? liveAgentCost(agent.inputTokens, agent.outputTokens)
     : stubAgentCost(agent.toolCalls.length, agent.reply.length);

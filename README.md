@@ -37,7 +37,7 @@ Key decisions:
 
 1. **Skills are recipes, not prompts.** Account summary, pipeline, and the combined account brief read SQLite and fill a template. Cost is `$0.0000` because no model runs.
 2. **The router is rules, not a classifier model.** Tests can lock the graduation line: lookups stay skills; comparison, drafting, investigation, planning, risk review, and multi-step work escalate.
-3. **The agent path is optional and stubbed.** Without `ANTHROPIC_API_KEY`, or with `STUB_MODE=true`, a deterministic agent still calls the same tools so the demo and tests run offline.
+3. **The agent path is optional and stubbed.** Without `ANTHROPIC_API_KEY`, or with `STUB_MODE=true`, a deterministic agent still calls the same tools so the demo and tests run offline. The web demo always stays on that stub path.
 4. **Every request writes a decision log.** The log records path, skill name, reason, signals, estimated cost, and mode. The demo page shows that log next to the Slack-style thread.
 5. **CRM data is synthetic.** Account names, contacts, and `@example.test` emails belong to the fictional company Lumen & Co.
 
@@ -88,7 +88,7 @@ If the tokens are missing, `npm run slack` exits and points you at the demo.
 
 ### Live Anthropic agent (optional)
 
-Set `ANTHROPIC_API_KEY` and `STUB_MODE=false`. The skill path still does not call the model. Only escalated requests enter the tool loop. If the live call fails, the bot falls back to the stub agent and says so.
+Set `ANTHROPIC_API_KEY` and `STUB_MODE=false` for the Slack bot. The skill path still does not call the model. Only escalated Slack requests enter the tool loop. The web demo never calls Anthropic. If the live call fails, the bot falls back to the stub agent and says so.
 
 ## Tests
 

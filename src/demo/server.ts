@@ -4,7 +4,7 @@ import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadConfig } from "../config";
 import { getCrm } from "../db/crm";
-import { allowRequest, handleChatBody } from "./handler";
+import { allowDemoRequest, bodyTooLarge, handleChatBody } from "./handler";
 
 const publicDir = fileURLToPath(new URL("../../public", import.meta.url));
 const config = loadConfig();
@@ -20,16 +20,10 @@ const MIME: Record<string, string> = {
   ".gif": "image/gif",
 };
 
-function clientIp(header: string | string[] | undefined, fallback: string): string {
-  if (typeof header === "string" && header.trim()) return header.split(",")[0]!.trim();
-  return fallback;
-}
-
-async function readBody(req: import("node:http").IncomingMessage): Promise<unknown> {
+async function readBody(req: import("node:http").IncomingMessage): Promise<string> {
   const chunks: Buffer[] = [];
   for await (const chunk of req) chunks.push(Buffer.from(chunk));
-  if (!chunks.length) return {};
-  return JSON.parse(Buffer.concat(chunks).toString("utf8"));
+  return Buffer.concat(chunks).toString("utf8");
 }
 
 const server = createServer(async (req, res) => {
@@ -43,13 +37,18 @@ const server = createServer(async (req, res) => {
     }
 
     if (req.method === "POST" && url.pathname === "/api/chat") {
-      const ip = clientIp(req.headers["x-forwarded-for"], req.socket.remoteAddress ?? "local");
-      if (!allowRequest(ip)) {
+      if (!allowDemoRequest()) {
         res.writeHead(429, { "content-type": "application/json" });
         res.end(JSON.stringify({ error: "Too many requests. Wait a minute and try again." }));
         return;
       }
-      const body = await readBody(req);
+      const raw = await readBody(req);
+      if (bodyTooLarge(raw)) {
+        res.writeHead(413, { "content-type": "application/json" });
+        res.end(JSON.stringify({ error: "Message is too long." }));
+        return;
+      }
+      const body = raw ? JSON.parse(raw) : {};
       const result = await handleChatBody(body);
       res.writeHead(result.status, { "content-type": "application/json" });
       res.end(JSON.stringify(result.payload));
