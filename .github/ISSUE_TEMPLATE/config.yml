@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Live stub demo
+    url: https://lumen-desk-49bc.apps.grok.bot
+    about: Try the hosted demo with sample CRM data before filing an issue.
+  - name: Security report
+    url: https://github.com/saradhi0003/slack-skill-vs-agent/security/advisories/new
+    about: Report a vulnerability privately. Do not open a public issue.
