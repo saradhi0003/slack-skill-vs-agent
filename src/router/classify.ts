@@ -1,7 +1,7 @@
-import type { CrmStore } from "../db/crm.js";
-import { isHelpOrGreeting } from "../text.js";
-import type { AgentSignal, RouteDecision, SkillName } from "../types.js";
-import { costForPath } from "./costs.js";
+import type { CrmStore } from "../db/crm";
+import { isHelpOrGreeting } from "../text";
+import type { AgentSignal, RouteDecision, SkillName } from "../types";
+import { costForPath } from "./costs";
 
 interface SignalRule {
   signal: AgentSignal;

@@ -1,6 +1,6 @@
-import type { CrmStore } from "../db/crm.js";
-import { formatUsd } from "../money.js";
-import type { Account } from "../types.js";
+import type { CrmStore } from "../db/crm";
+import { formatUsd } from "../money";
+import type { Account } from "../types";
 
 export function resolveAccount(crm: CrmStore, text: string): Account | undefined {
   const named = crm.findAccountsInText(text);

@@ -1,6 +1,6 @@
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
-import { openCrm } from "./crm.js";
+import { openCrm } from "./crm";
 
 const path = process.env.CRM_DB_PATH && process.env.CRM_DB_PATH !== ":memory:"
   ? process.env.CRM_DB_PATH

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { classifyRequest } from "../src/router/classify.js";
-import { handleMessage } from "../src/router/handle.js";
-import { freshCrm } from "./helpers.js";
+import { classifyRequest } from "../src/router/classify";
+import { handleMessage } from "../src/router/handle";
+import { freshCrm } from "./helpers";
 
 describe("routing rules", () => {
   beforeEach(() => {

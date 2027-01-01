@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { runAccountSummarySkill } from "../src/skills/account-summary.js";
-import { runPipelineSkill } from "../src/skills/pipeline.js";
-import { runAccountBriefSkill } from "../src/skills/account-brief.js";
-import { freshCrm } from "./helpers.js";
+import { runAccountSummarySkill } from "../src/skills/account-summary";
+import { runPipelineSkill } from "../src/skills/pipeline";
+import { runAccountBriefSkill } from "../src/skills/account-brief";
+import { freshCrm } from "./helpers";
 
 describe("skill recipes", () => {
   beforeEach(() => {

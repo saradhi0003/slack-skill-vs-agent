@@ -1,6 +1,6 @@
 import { DatabaseSync } from "node:sqlite";
-import { ACCOUNTS, CONTACTS, DEALS } from "./seed.js";
-import type { Account, Contact, Deal } from "../types.js";
+import { ACCOUNTS, CONTACTS, DEALS } from "./seed";
+import type { Account, Contact, Deal } from "../types";
 
 export interface CrmStore {
   db: DatabaseSync;

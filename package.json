@@ -9,20 +9,26 @@
     "node": ">=22.13.0"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "next build",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "demo": "tsx src/demo/server.ts",
-    "start": "tsx src/index.ts",
+    "demo": "next dev --hostname 0.0.0.0 --port 3000",
+    "start": "next start --hostname 0.0.0.0 --port ${PORT:-3000}",
+    "slack": "tsx src/index.ts",
     "seed": "tsx src/db/seed-cli.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
-    "@slack/bolt": "^5.2.1"
+    "@slack/bolt": "^5.2.1",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "tsx": "^4.23.18",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"

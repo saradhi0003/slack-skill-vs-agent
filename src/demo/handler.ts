@@ -1,5 +1,5 @@
-import { handleMessage } from "../router/handle.js";
-import { normalizeMessage } from "../text.js";
+import { handleMessage } from "../router/handle";
+import { normalizeMessage } from "../text";
 
 const WINDOW_MS = 60_000;
 const MAX_HITS = 40;

@@ -1,4 +1,4 @@
-import { resetCrmForTests } from "../src/db/crm.js";
+import { resetCrmForTests } from "../src/db/crm";
 
 export function freshCrm() {
   process.env.STUB_MODE = "true";

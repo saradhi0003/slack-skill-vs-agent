@@ -1,4 +1,4 @@
-import type { CostBreakdown, RouteDecision } from "../types.js";
+import type { CostBreakdown, RouteDecision } from "../types";
 
 export interface DecisionLog {
   ts: string;

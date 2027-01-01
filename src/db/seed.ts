@@ -1,4 +1,4 @@
-import type { Account, Contact, Deal } from "../types.js";
+import type { Account, Contact, Deal } from "../types";
 
 export const ACCOUNTS: Account[] = [
   {

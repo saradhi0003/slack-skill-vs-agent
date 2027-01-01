@@ -1,6 +1,6 @@
 import { App, LogLevel } from "@slack/bolt";
-import { loadConfig } from "../config.js";
-import { handleMessage } from "../router/handle.js";
+import { loadConfig } from "../config";
+import { handleMessage } from "../router/handle";
 
 export function createSlackApp(): App {
   const config = loadConfig();

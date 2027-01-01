@@ -1,8 +1,8 @@
-import { loadConfig } from "../config.js";
-import type { CrmStore } from "../db/crm.js";
-import type { RouteDecision } from "../types.js";
-import { runAnthropicAgent } from "./anthropic-agent.js";
-import { runStubAgent, type AgentRun } from "./stub-agent.js";
+import { loadConfig } from "../config";
+import type { CrmStore } from "../db/crm";
+import type { RouteDecision } from "../types";
+import { runAnthropicAgent } from "./anthropic-agent";
+import { runStubAgent, type AgentRun } from "./stub-agent";
 
 export async function runAgent(
   crm: CrmStore,

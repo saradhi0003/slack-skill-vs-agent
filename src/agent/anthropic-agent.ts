@@ -1,8 +1,8 @@
 import Anthropic from "@anthropic-ai/sdk";
-import type { CrmStore } from "../db/crm.js";
-import type { RouteDecision, ToolCall } from "../types.js";
-import type { AgentRun } from "./stub-agent.js";
-import { AGENT_TOOLS, executeTool } from "./tools.js";
+import type { CrmStore } from "../db/crm";
+import type { RouteDecision, ToolCall } from "../types";
+import type { AgentRun } from "./stub-agent";
+import { AGENT_TOOLS, executeTool } from "./tools";
 
 const SYSTEM = `You are Lumen Desk, a sales assistant for a fictional team.
 Use only the provided tools and the synthetic CRM. Never invent accounts, emails, or amounts.

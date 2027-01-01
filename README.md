@@ -80,9 +80,9 @@ Try:
 
 1. Create a Slack app from `manifest.json`.
 2. Enable Socket Mode and add the tokens to `.env`.
-3. Run `npm start`.
+3. Run `npm run slack`.
 
-If the tokens are missing, `npm start` exits and points you at the demo.
+If the tokens are missing, `npm run slack` exits and points you at the demo.
 
 ### Live Anthropic agent (optional)
 

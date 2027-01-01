@@ -2,9 +2,9 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadConfig } from "../config.js";
-import { getCrm } from "../db/crm.js";
-import { allowRequest, handleChatBody } from "./handler.js";
+import { loadConfig } from "../config";
+import { getCrm } from "../db/crm";
+import { allowRequest, handleChatBody } from "./handler";
 
 const publicDir = fileURLToPath(new URL("../../public", import.meta.url));
 const config = loadConfig();

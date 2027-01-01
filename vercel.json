@@ -1,9 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "buildCommand": "npm run build",
-  "rewrites": [
-    { "source": "/api/chat", "destination": "/api/chat" },
-    { "source": "/api/health", "destination": "/api/health" }
-  ]
+  "framework": "nextjs",
+  "buildCommand": "npm run build"
 }

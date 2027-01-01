@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { openCrm } from "../src/db/crm.js";
+import { openCrm } from "../src/db/crm";
 
 describe("synthetic CRM", () => {
   it("seeds fictional accounts, contacts, and deals", () => {

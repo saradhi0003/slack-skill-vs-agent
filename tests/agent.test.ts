@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { runStubAgent } from "../src/agent/stub-agent.js";
-import { classifyRequest } from "../src/router/classify.js";
-import { executeTool } from "../src/agent/tools.js";
-import { freshCrm } from "./helpers.js";
+import { runStubAgent } from "../src/agent/stub-agent";
+import { classifyRequest } from "../src/router/classify";
+import { executeTool } from "../src/agent/tools";
+import { freshCrm } from "./helpers";
 
 describe("stub agent", () => {
   beforeEach(() => {

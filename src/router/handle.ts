@@ -1,12 +1,12 @@
-import { runAgent } from "../agent/index.js";
-import { loadConfig } from "../config.js";
-import { getCrm, type CrmStore } from "../db/crm.js";
-import { buildDecisionLog, logDecision } from "../log/decision.js";
-import { runSkill } from "../skills/index.js";
-import { normalizeMessage } from "../text.js";
-import type { HandleResult } from "../types.js";
-import { classifyRequest } from "./classify.js";
-import { liveAgentCost, skillCost, stubAgentCost } from "./costs.js";
+import { runAgent } from "../agent/index";
+import { loadConfig } from "../config";
+import { getCrm, type CrmStore } from "../db/crm";
+import { buildDecisionLog, logDecision } from "../log/decision";
+import { runSkill } from "../skills/index";
+import { normalizeMessage } from "../text";
+import type { HandleResult } from "../types";
+import { classifyRequest } from "./classify";
+import { liveAgentCost, skillCost, stubAgentCost } from "./costs";
 
 export async function handleMessage(raw: string, crm: CrmStore = getCrm(loadConfig().crmDbPath)): Promise<HandleResult> {
   const text = normalizeMessage(raw);

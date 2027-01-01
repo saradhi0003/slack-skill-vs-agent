@@ -1,6 +1,6 @@
-import type { CrmStore } from "../db/crm.js";
-import { formatUsd } from "../money.js";
-import type { ToolCall } from "../types.js";
+import type { CrmStore } from "../db/crm";
+import { formatUsd } from "../money";
+import type { ToolCall } from "../types";
 
 export const AGENT_TOOLS = [
   {

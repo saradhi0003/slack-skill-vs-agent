@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { handleChatBody } from "../src/demo/handler.js";
-import { normalizeMessage } from "../src/text.js";
-import { freshCrm } from "./helpers.js";
+import { handleChatBody } from "../src/demo/handler";
+import { normalizeMessage } from "../src/text";
+import { freshCrm } from "./helpers";
 
 describe("demo handler", () => {
   it("rejects an empty message", async () => {

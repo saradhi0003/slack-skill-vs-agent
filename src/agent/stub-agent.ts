@@ -1,7 +1,7 @@
-import type { CrmStore } from "../db/crm.js";
-import { formatUsd } from "../money.js";
-import type { RouteDecision, ToolCall } from "../types.js";
-import { executeTool } from "./tools.js";
+import type { CrmStore } from "../db/crm";
+import { formatUsd } from "../money";
+import type { RouteDecision, ToolCall } from "../types";
+import { executeTool } from "./tools";
 
 export interface AgentRun {
   reply: string;

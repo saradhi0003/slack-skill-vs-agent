@@ -1,4 +1,4 @@
-import type { CostBreakdown, Path } from "../types.js";
+import type { CostBreakdown, Path } from "../types";
 
 /** Rough published-style rates used only for path comparison, not billing. */
 export const RATE_CARD = {

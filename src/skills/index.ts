@@ -1,9 +1,9 @@
-import type { CrmStore } from "../db/crm.js";
-import type { SkillName } from "../types.js";
-import { runAccountBriefSkill } from "./account-brief.js";
-import { runAccountSummarySkill } from "./account-summary.js";
-import { runHelpSkill } from "./help.js";
-import { runPipelineSkill } from "./pipeline.js";
+import type { CrmStore } from "../db/crm";
+import type { SkillName } from "../types";
+import { runAccountBriefSkill } from "./account-brief";
+import { runAccountSummarySkill } from "./account-summary";
+import { runHelpSkill } from "./help";
+import { runPipelineSkill } from "./pipeline";
 
 export function runSkill(crm: CrmStore, skill: SkillName, text: string): string {
   switch (skill) {

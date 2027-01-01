@@ -1,6 +1,6 @@
-import type { CrmStore } from "../db/crm.js";
-import { formatUsd } from "../money.js";
-import { resolveAccount } from "./account-summary.js";
+import type { CrmStore } from "../db/crm";
+import { formatUsd } from "../money";
+import { resolveAccount } from "./account-summary";
 
 const STAGE_ORDER = ["Discovery", "Proposal", "Negotiation"] as const;
 
