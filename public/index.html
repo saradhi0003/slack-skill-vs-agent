@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lumen Desk · skill vs agent</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="rail">
+        <div class="workspace">
+          <span class="mark">L</span>
+          <div>
+            <strong>Lumen &amp; Co.</strong>
+            <p>Fictional sales desk</p>
+          </div>
+        </div>
+        <nav>
+          <p class="nav-label">Channels</p>
+          <a class="channel active" href="#sales-desk"># sales-desk</a>
+          <a class="channel" href="#pipeline"># pipeline</a>
+        </nav>
+        <div class="rail-note">
+          Stub mode. Synthetic CRM. No Slack or Anthropic keys required.
+        </div>
+      </aside>
+
+      <main class="stage">
+        <header class="top">
+          <div>
+            <h1># sales-desk</h1>
+            <p>Skill lookups stay cheap. The router escalates only when the work needs several steps.</p>
+          </div>
+          <span class="badge">stub mode</span>
+        </header>
+
+        <section class="samples" aria-label="Sample messages">
+          <button type="button" data-message="Account summary for Brightwell Logistics">Account summary</button>
+          <button type="button" data-message="Show the pipeline">Pipeline</button>
+          <button type="button" data-message="Account brief for Cedar &amp; Oak Retail">Account brief</button>
+          <button type="button" data-message="Compare Brightwell Logistics and Northstar Freight and recommend who to call first">Compare and recommend</button>
+          <button type="button" data-message="Which deals are stalled, and draft a follow-up for the riskiest one">Stalled deals + draft</button>
+          <button type="button" data-message="Help me prepare for tomorrow's QBR">QBR prep</button>
+        </section>
+
+        <section class="thread" id="thread" aria-live="polite"></section>
+
+        <form class="composer" id="composer">
+          <label class="sr-only" for="message">Message Lumen Desk</label>
+          <input id="message" name="message" maxlength="500" autocomplete="off" placeholder="Message # sales-desk" />
+          <button type="submit">Send</button>
+        </form>
+      </main>
+
+      <aside class="log">
+        <h2>Router log</h2>
+        <p>Each request records the path, the reason, and a rough cost.</p>
+        <ol id="log-list"></ol>
+      </aside>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>
