@@ -54,8 +54,8 @@ No Slack tokens and no Anthropic key are required.
 - Bot with tests
 - Stub-mode demo, including the hosted page
 - Rule router, decision log, and synthetic CRM
+- Real-app walkthrough recording
 
 **Next**
 
-- Real-app walkthrough recording
 - Optional Slack workspace run with Socket Mode tokens
