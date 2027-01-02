@@ -140,7 +140,6 @@ This repository uses sample and synthetic data only. Account names, contacts, de
 
 ## Roadmap
 
-- Record a real-app walkthrough of the hosted demo
 - Keep the public demo on stub mode and sample CRM data
 - Optional: run the Slack bot in a personal workspace with Socket Mode tokens
 
