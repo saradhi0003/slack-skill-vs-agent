@@ -10,7 +10,11 @@ A Slack Bolt bot for a fictional sales team that answers lookup work with fixed 
 
 ![Demo walkthrough](docs/demo.gif)
 
-<!-- walkthrough: pending real-app recording -->
+## Walkthrough
+
+[![Walkthrough poster](docs/demo/walkthrough-poster.png)](https://github.com/saradhi0003/slack-skill-vs-agent/blob/main/docs/demo/walkthrough.mp4)
+
+Recorded from the public demo (synthetic data). It shows simple lookups such as account summary and pipeline staying on the skill path, and multi-step requests such as compare and recommend, stalled deals with a draft follow-up, and QBR prep escalating to the agent.
 
 [One-page overview](docs/ONE-PAGER.md) · [visual one-pager](docs/one-pager.png)
 
